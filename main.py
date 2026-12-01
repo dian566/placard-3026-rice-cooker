@@ -11,6 +11,9 @@ punctual appointment in the household — to people who have never seen one.
 import os
 import sys
 
+# The bounty gate caps the placard at 280 characters.
+MAX_CHARS = 280
+
 ENTRY = (
     "The rice cooker of 2026 was a lidded electric vessel that boiled rice "
     "and then kept it warm for the rest of the day, its single button "
@@ -24,8 +27,8 @@ def validate(text: str) -> str:
     stripped = text.strip()
     if not stripped:
         raise ValueError("entry is empty or whitespace only")
-    if len(stripped) > 280:
-        raise ValueError(f"entry is {len(stripped)} characters, over the 280 limit")
+    if len(stripped) > MAX_CHARS:
+        raise ValueError(f"entry is {len(stripped)} characters, over the {MAX_CHARS} limit")
     if "\n" in stripped or "\r" in stripped:
         raise ValueError("entry must be a single line")
     if stripped.count(".") != 1 or not stripped.endswith("."):
